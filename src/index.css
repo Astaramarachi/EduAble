@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --color-academic-blue: #4F46E5;
+  --color-academic-indigo: #4338CA;
+  --color-academic-purple: #6D28D9;
+  --color-edu-bg: #F8FAFC;
+  --color-edu-text: #1E293B;
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --shadow-soft: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-medium: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.08);
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+}
+
+@layer base {
+  body {
+    @apply bg-edu-bg text-edu-text font-sans antialiased transition-colors duration-200 overflow-x-hidden;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.03) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(109, 40, 217, 0.03) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  /* Large Text Mode */
+  .large-text {
+    font-size: 1.25rem;
+  }
+  .large-text h1 { font-size: 2.5rem; }
+  .large-text h2 { font-size: 2rem; }
+  .large-text h3 { font-size: 1.75rem; }
+  .large-text p, .large-text span, .large-text button, .large-text input, .large-text label {
+    font-size: 1.15rem !important;
+  }
+
+  /* High Contrast Mode */
+  .high-contrast {
+    --color-academic-blue: #ffffff;
+    --color-edu-bg: #000000;
+    --color-edu-text: #ffffff;
+  }
+  
+  .high-contrast body {
+    background-color: #000000 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+  }
+
+  .high-contrast .edu-card {
+    background-color: #000000 !important;
+    border: 2px solid #ffffff !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  .high-contrast .edu-button-primary,
+  .high-contrast .edu-button-secondary {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    border: 2px solid #ffffff !important;
+    font-weight: 800 !important;
+  }
+
+  .high-contrast .edu-input {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+  }
+  
+  .high-contrast nav {
+    background-color: #000000 !important;
+    border-bottom: 2px solid #ffffff !important;
+    background-image: none !important;
+  }
+
+  /* Large Targets Mode */
+  .large-targets button, 
+  .large-targets a, 
+  .large-targets input, 
+  .large-targets select {
+    min-height: 56px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+
+  /* Simplified UI */
+  .simplified-ui .edu-card {
+    @apply shadow-none border-gray-200;
+  }
+  .simplified-ui * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .simplified-ui .bg-edu-bg {
+    @apply bg-white;
+  }
+}
+
+@layer components {
+  .edu-glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-glass;
+  }
+
+  .edu-card {
+    @apply bg-white rounded-2xl border border-white shadow-soft p-6 transition-all duration-300 hover:shadow-medium hover:-translate-y-0.5;
+  }
+  
+  .edu-button-primary {
+    @apply bg-linear-to-r from-academic-blue to-academic-indigo text-white font-bold py-2.5 px-6 rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-blue-500/25 active:scale-95 focus:ring-4 focus:ring-blue-100 focus:outline-none;
+  }
+
+  .edu-button-secondary {
+    @apply bg-linear-to-r from-academic-indigo to-academic-purple text-white font-bold py-2.5 px-6 rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-indigo-500/25 active:scale-95 focus:ring-4 focus:ring-indigo-100 focus:outline-none;
+  }
+
+  .edu-input {
+    @apply w-full bg-white text-edu-text border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-4 focus:ring-academic-blue/10 focus:border-academic-blue transition-all placeholder:text-slate-400;
+  }
+
+  .edu-label {
+    @apply block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5 ml-1;
+  }
+}
